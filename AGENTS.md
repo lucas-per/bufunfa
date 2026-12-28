@@ -35,3 +35,13 @@ App pessoal (um usuário) que lê faturas e extratos, categoriza os lançamentos
 - Espaçamentos do layout (margin, padding, gap) em múltiplos de 4 px. Exceções: 0, 1 e 2 px. As medidas internas dos componentes vêm do UaiUI e não seguem essa regra.
 - Textos em português do Brasil, com a skill `ux-microcopy` quando estiver disponível.
 - Requisitos de acessibilidade: seção 9 da especificação.
+
+## Agent skills
+
+### Issue tracker
+
+GitHub Issues em `lucas-per/bufunfa` (repositório público). Veja `docs/agents/issue-tracker.md`.
+
+### Domain docs
+
+Contexto único. Veja `docs/agents/domain.md`.
