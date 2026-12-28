@@ -1,0 +1,30 @@
+# Dados pessoais: nunca versionar
+/local/
+*.pdf
+*.ofx
+*.csv
+*.xls
+*.xlsx
+
+# Credenciais
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Dependências e arquivos gerados
+node_modules/
+dist/
+build/
+coverage/
+*.log
+
+# Supabase local
+supabase/.temp/
+supabase/.branches/
+
+# Sistema e editor
+.DS_Store
+.vscode/
+.idea/

@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Revisar importação (computador)</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#1F1F1D}a:hover{color:#000000}
+th,td{text-align:left;padding:12px 16px;border-bottom:1px solid #EDEDE9;font-size:14px}
+th{font-size:13px;font-weight:600;color:#5E5E59;background:#FFFFFF}
+</style>
+</head>
+<body>
+<div style="width: 1440px; height: 1024px; box-sizing: border-box; display: flex; background: #FAFAF8; font-family: 'IBM Plex Sans', system-ui, sans-serif; color: #1F1F1D">
+
+<nav aria-label="Navegação principal" style="flex: none; width: 232px; display: flex; flex-direction: column; gap: 4px; padding: 24px 16px; border-right: 1px solid #D6D6D1; background: #FFFFFF; box-sizing: border-box">
+<p style="margin: 0 8px 24px; font-size: 16px; font-weight: 600">Controle de gastos</p>
+<a href="6-painel-computador.html" style="display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 0 12px; border-radius: 8px; text-decoration: none; font-size: 15px; color: #5E5E59"><span aria-hidden="true" style="width: 16px; height: 16px; border-radius: 4px; border: 1.5px solid #5E5E59"></span>Painel</a>
+<a href="3-lancamentos.html" style="display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 0 12px; border-radius: 8px; text-decoration: none; font-size: 15px; color: #5E5E59"><span aria-hidden="true" style="width: 16px; height: 16px; border-radius: 4px; border: 1.5px solid #5E5E59"></span>Lançamentos</a>
+<a href="4a-importar-envio.html" aria-current="page" style="display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 0 12px; border-radius: 8px; background: #EDEDE9; text-decoration: none; font-size: 15px; font-weight: 600"><span aria-hidden="true" style="width: 18px; height: 18px; border-radius: 4px; background: #1F1F1D"></span>Importar</a>
+<a href="5-ajustes.html" style="display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 0 12px; border-radius: 8px; text-decoration: none; font-size: 15px; color: #5E5E59"><span aria-hidden="true" style="width: 16px; height: 16px; border-radius: 4px; border: 1.5px solid #5E5E59"></span>Ajustes</a>
+</nav>
+
+<main style="flex: 1; display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 32px; padding: 32px 40px; box-sizing: border-box; align-items: start">
+
+<div style="display: flex; flex-direction: column; gap: 24px">
+<header style="display: flex; flex-direction: column; gap: 4px">
+<a href="4a-importar-envio.html" style="font-size: 14px; text-decoration: none">‹ Importar</a>
+<h1 style="margin: 8px 0 0; font-size: 24px; font-weight: 600">Revisar importação</h1>
+<p style="margin: 0; font-size: 15px; color: #5E5E59">Fatura Nubank · setembro de 2026 · 142 lançamentos</p>
+</header>
+
+<section style="display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; flex-direction: column; gap: 2px">
+<h2 style="margin: 0; font-size: 16px; font-weight: 600">Precisam de categoria (3)</h2>
+<p style="margin: 0; font-size: 14px; color: #5E5E59">A escolha vale para os próximos lançamentos do mesmo estabelecimento.</p>
+</div>
+<table style="width: 100%; border-collapse: collapse; border: 1px solid #D6D6D1; border-radius: 12px; background: #FFFFFF">
+<thead><tr><th style="width: 90px">Data</th><th>Estabelecimento</th><th style="width: 120px; text-align: right">Valor</th><th style="width: 260px">Categoria</th></tr></thead>
+<tbody>
+<tr style="background: #DCDCD6"><td>28/09</td><td>Estabelecimento A</td><td style="text-align: right; font-weight: 500">R$ 00,00</td><td><label for="d1" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Categoria de Estabelecimento A</label><select id="d1" style="width: 100%; height: 40px; padding: 0 10px; border: 1.5px dashed #1F1F1D; border-radius: 8px; background: #FFFFFF; font: inherit; font-size: 14px; color: #1F1F1D"><option>Escolher categoria</option></select></td></tr>
+<tr><td>22/09</td><td>Estabelecimento B<br><span style="font-size: 13px; color: #5E5E59">Regra criada · <button style="border: 0; background: transparent; padding: 0; font: inherit; font-size: 13px; color: #1F1F1D; text-decoration: underline">Desfazer</button></span></td><td style="text-align: right; font-weight: 500">R$ 000,00</td><td><label for="d2" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Categoria de Estabelecimento B</label><select id="d2" style="width: 100%; height: 40px; padding: 0 10px; border: 1px solid #8A8A84; border-radius: 8px; background: #FFFFFF; font: inherit; font-size: 14px; color: #1F1F1D"><option>Lazer</option></select></td></tr>
+<tr style="background: #DCDCD6"><td style="border-bottom: 0">17/09</td><td style="border-bottom: 0">Pix para pessoa</td><td style="text-align: right; font-weight: 500; border-bottom: 0">R$ 000,00</td><td style="border-bottom: 0"><label for="d3" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Categoria de Pix para pessoa</label><select id="d3" style="width: 100%; height: 40px; padding: 0 10px; border: 1.5px dashed #1F1F1D; border-radius: 8px; background: #FFFFFF; font: inherit; font-size: 14px; color: #1F1F1D"><option>Escolher categoria</option></select></td></tr>
+</tbody>
+</table>
+</section>
+
+<section style="display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 16px 20px; border: 1px dashed #8A8A84; border-radius: 12px; background: #FFFFFF">
+<div style="display: flex; flex-direction: column; gap: 2px">
+<h2 style="margin: 0; font-size: 15px; font-weight: 600">Parece recorrente</h2>
+<p style="margin: 0; font-size: 14px; color: #5E5E59">Plataforma de streaming apareceu com valor parecido nos últimos 3 meses.</p>
+</div>
+<div style="display: flex; gap: 8px; flex: none">
+<button style="min-height: 40px; padding: 0 16px; border: 1px solid #1F1F1D; border-radius: 8px; background: #FFFFFF; font: inherit; font-size: 14px; font-weight: 500; color: #1F1F1D">Marcar como recorrente</button>
+<button style="min-height: 40px; padding: 0 12px; border: 0; background: transparent; font: inherit; font-size: 14px; color: #1F1F1D; text-decoration: underline">Agora não</button>
+</div>
+</section>
+
+<section style="display: flex; flex-direction: column; gap: 8px">
+<details style="border: 1px solid #D6D6D1; border-radius: 12px; background: #FFFFFF; padding: 0 20px"><summary style="min-height: 52px; display: flex; align-items: center; justify-content: space-between; font-size: 15px; font-weight: 500">Já categorizados (139)<span aria-hidden="true">▾</span></summary></details>
+<details style="border: 1px solid #D6D6D1; border-radius: 12px; background: #FFFFFF; padding: 0 20px"><summary style="min-height: 52px; display: flex; align-items: center; justify-content: space-between; font-size: 15px; font-weight: 500">Parcelas (4)<span aria-hidden="true">▾</span></summary></details>
+<details style="border: 1px solid #D6D6D1; border-radius: 12px; background: #FFFFFF; padding: 0 20px"><summary style="min-height: 52px; display: flex; align-items: center; justify-content: space-between; font-size: 15px; font-weight: 500">Fora dos totais (1)<span aria-hidden="true">▾</span></summary></details>
+</section>
+</div>
+
+<aside aria-label="Resumo da importação" style="display: flex; flex-direction: column; gap: 16px; padding: 20px; border: 1px solid #D6D6D1; border-radius: 12px; background: #FFFFFF; margin-top: 84px">
+<h2 style="margin: 0; font-size: 16px; font-weight: 600">Resumo</h2>
+<div style="display: flex; gap: 12px; align-items: flex-start">
+<span aria-hidden="true" style="flex: none; width: 24px; height: 24px; border-radius: 12px; background: #1F1F1D; color: #FFFFFF; font-size: 14px; display: flex; align-items: center; justify-content: center">✓</span>
+<span style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 15px; font-weight: 600">O total confere</span><span style="font-size: 14px; color: #5E5E59">Soma dos lançamentos igual ao total da fatura: R$ 0.000,00</span></span>
+</div>
+<dl style="margin: 0; display: grid; grid-template-columns: 1fr auto; row-gap: 8px; font-size: 14px; padding-top: 16px; border-top: 1px solid #EDEDE9">
+<dt style="color: #5E5E59">Categorizados</dt><dd style="margin: 0; font-weight: 500">139</dd>
+<dt style="color: #5E5E59">Sem categoria</dt><dd style="margin: 0; font-weight: 500">2</dd>
+<dt style="color: #5E5E59">Fora dos totais</dt><dd style="margin: 0; font-weight: 500">1</dd>
+</dl>
+<p style="margin: 0; font-size: 13px; color: #5E5E59">Dá para salvar e categorizar depois.</p>
+<a href="6-painel-computador.html" style="display: flex; align-items: center; justify-content: center; min-height: 48px; border-radius: 8px; background: #1F1F1D; color: #FFFFFF; text-decoration: none; font-size: 16px; font-weight: 500">Salvar importação</a>
+</aside>
+</main>
+</div>
+</body>
+</html>
