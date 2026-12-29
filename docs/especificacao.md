@@ -534,7 +534,7 @@ Navegação com 4 itens: **Painel, Lançamentos, Importar, Ajustes.** Barra infe
 
 ### Telas e estados que faltam nos wireframes
 
-Os wireframes atuais são anteriores a estas decisões. **Se divergirem deste documento, vale este documento.** O Lucas desenha o que falta antes de cada etapa (seção 12).
+Os wireframes atuais são anteriores a estas decisões. **Se divergirem deste documento, vale este documento.** O que falta é rascunhado antes de cada etapa, e o Lucas ajusta e aprova (seção 12).
 
 | Área | O que falta |
 |---|---|
@@ -548,6 +548,8 @@ Os wireframes atuais são anteriores a estas decisões. **Se divergirem deste do
 ### Textos de estados críticos (UX writing aprovado)
 
 **Arquivo não reconhecido** — Título: Não foi possível reconhecer este arquivo · Texto: O app lê faturas do Nubank, C6 e Itaú e extratos do Banco do Brasil, C6 e Itaú. · Botão: Escolher outro arquivo
+
+Na versão 1, que só lê o Nubank, o texto de "Arquivo não reconhecido" passa a ser "Por enquanto, o app lê só faturas do Nubank.", e o de "Painel vazio", "Importe uma fatura do Nubank para ver seus gráficos." (a confirmar no ticket de wireframes).
 
 **PDF com senha (nenhuma senha salva funcionou)** — Título: Esta fatura tem senha · Label: Senha do PDF · Helper: Use a senha definida pelo banco. · Checkbox: Lembrar esta senha · Erro: Senha incorreta. Confira a regra de senha do banco que enviou a fatura. · Botão: Abrir fatura
 
@@ -591,24 +593,25 @@ Os wireframes atuais são anteriores a estas decisões. **Se divergirem deste do
 
 | Prioridade | Componente | Já tem tokens? | Onde é usado |
 |---|---|---|---|
-| 1 · login e estrutura | Text field | Sim | Login, busca, senha do PDF |
-| 1 | Navigation bar (celular) e sidebar (computador) | Não | Todas as telas |
-| 1 | Card | Não | Todas as telas |
+| 1 · antes da versão 1 | Text field | Sim | Login, busca, senha do PDF |
+| 1 | Alert (aviso fixo na tela) | Não | Total não confere, mês parcial, servidor sem contato |
 | 1 | List item | Não | Ajustes, lançamentos, histórico |
-| 1 | Link | Não | Todas as telas |
-| 2 · importação e revisão | Combobox | Sim | Escolher categoria, filtros |
+| 1 | Navigation bar | Não | Todas as telas |
+| 2 · versão 2 | Combobox | Sim | Escolher categoria, filtros |
 | 2 | Checkbox | Sim | "Lembrar esta senha" |
+| 2 | Toggle button | Sim, sem medidas | Por fatura / Por compra |
+| 2 | Chip | Sim | Filtros de Lançamentos |
 | 2 | Tag | Sim | Recorrente, Parcela, Previsto, Sem categoria |
 | 2 | Modal | Sim | Confirmar exclusão, substituir importação |
-| 2 | Alert (aviso fixo na tela) | Não | Total não confere, servidor sem contato |
 | 2 | File upload | Não | Importar |
 | 2 | Spinner | Não | Lendo arquivo, verificando e-mail |
 | 2 | Table | Não | Revisão no computador |
-| 3 · painel e demais telas | Toggle button | Sim, sem medidas | Por fatura / Por compra |
-| 3 | Toggle | Sim | Marcar como Recorrente |
-| 3 | Chip | Sim | Filtros de Lançamentos |
-| 3 | Bottom sheet | Não | Detalhe do lançamento no celular |
+| 2 | Bottom sheet | Não | Detalhe do lançamento no celular |
+| 2 | Card | Não | Todas as telas |
+| 2 | Link | Não | Todas as telas |
+| 3 · depois | Toggle | Sim | Marcar como Recorrente |
 | 3 | Color picker (amostras) | Não | Cor da categoria |
+| 3 | Sidebar | Não | Navegação no computador |
 
 **Contrato de estados: o UaiUI não depende do Base UI**
 
@@ -700,7 +703,7 @@ As decisões que bloqueavam o MVP foram fechadas na entrevista. Estes temas não
 | Regras da rede privada | Como impedir que a VM alcance o servidor doméstico | Primeiro ticket |
 | Exemplos inventados no Git | O `.gitignore` bloqueia `.pdf`, `.ofx` e `.csv`. Definir onde ficam os exemplos sem abrir brecha para arquivos reais | Primeiro leitor |
 | Data das parcelas | Se cada banco mostra a data original ou a da cobrança. Depende dos arquivos anonimizados | Leitor de cada banco |
-| Data de fechamento | Se cada fatura a informa | Leitor de cada banco |
+| Data de fechamento | Se cada fatura a informa e, se não informar, como saber o período coberto para marcar o mês como Parcial | Leitor de cada banco |
 | Comportamento sem internet | O que o app mostra e o que continua funcionando | Versão 1 |
 | Tema claro e escuro | Se entra no MVP e se segue o sistema | Versão 1 |
 | Textos dos estados novos | Redação, com a skill `ux-microcopy` | Wireframes de cada etapa |
@@ -732,7 +735,7 @@ Cada versão já pode ser usada com dados reais.
 
 | Versão | O que entrega |
 |---|---|
-| **1. Vejo meus gastos** | Só Nubank: login, anonimização, leitor, revisão com categorias e parcelas, substituir e excluir importação, Painel e Lançamentos básicos, cópia diária |
+| **1. Vejo meus gastos** | Só Nubank: login, anonimização, leitor, revisão com categorias e parcelas, estornos (como gasto negativo), Tarifas e créditos, reconhecimento de pagamento de fatura, mês parcial, substituir e excluir importação, Painel e Lançamentos básicos, cópia diária |
 | **2. Todas as fontes** | Faturas do C6 e Itaú, extratos, transferências, reembolsos, ligação de estornos, fontes antigas |
 | **3. O que vem pela frente** | Recorrentes, MercadoPago e PicPay, Próximos meses |
 | **4. Chega sozinho** | Importação automática por e-mail |
@@ -756,7 +759,7 @@ Cada versão já pode ser usada com dados reais.
 
 ### Wireframes antes do código
 
-- Antes de cada etapa com telas, um **ticket só de wireframes**. O Lucas desenha fora da sessão, no canvas de design que já usa.
+- Antes de cada etapa com telas, um **ticket só de wireframes**. O rascunho é feito fora da sessão de código, no canvas de design que o Lucas já usa; ele ajusta e aprova.
 - O ticket lista: telas; estados (incluindo vazio, carregando, erro e sem conexão); dados que cada um mostra; regras decididas que se aplicam; componentes do UaiUI necessários.
 - **O código só começa depois que os wireframes aprovados estiverem em `docs/wireframes/`.**
 
