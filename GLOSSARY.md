@@ -78,7 +78,7 @@ Movimento entre contas do próprio Lucas, incluindo investimentos.
 Quitação total ou parcial de uma **Fatura**. Não é **Gasto**, porque as compras já contaram.
 
 **Previsto**:
-**Lançamento** esperado que ainda não apareceu em um documento. Nunca soma no total do mês.
+**Lançamento** esperado que ainda não apareceu em um documento. Nunca soma por conta própria no total do mês; em **Por compra**, quem soma é a **Compra parcelada**, uma única vez.
 _Evitar_: futuro, pendente
 
 ## Parcelas e repetição

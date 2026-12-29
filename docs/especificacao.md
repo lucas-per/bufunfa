@@ -2,11 +2,19 @@
 
 Nome do app na interface, por enquanto: **Controle de gastos**.
 
-Versão 6 · 29/12/2026 · Autor: Lucas
+Versão 7 · 29/12/2026 · Autor: Lucas
 
 Documento de referência para o planejamento e a implementação. Reúne os requisitos e as decisões fechadas na fase de design. Wireframes de baixa fidelidade em `docs/wireframes/` (abrir os `.html` no navegador).
 
-**O que mudou na versão 6:** decisões da entrevista do `/grill-with-docs`. As principais:
+**O que mudou na versão 7:** cinco esclarecimentos feitos antes do `/to-spec`:
+
+- parcelas previstas e o valor inteiro da compra em "Por compra" (seções 5 e 6);
+- gasto recorrente em dinheiro, já contado pelo saque (seções 5 e 6);
+- dúvida sobre transferência entre contas do Lucas (seção 6);
+- acesso do assistente de chat ao repositório (seções 2, 11 e 12);
+- primeira entrega validada com fatura inventada (seção 12).
+
+**Na versão 6:** decisões da entrevista do `/grill-with-docs`. As principais:
 
 - tecnologia, publicação e login (seção 2);
 - formatos por banco (seção 3);
@@ -117,6 +125,7 @@ O código circula pelo GitHub. As faturas reais, não.
 - As credenciais de produção ficam em um **ambiente do GitHub restrito à `main`**, com aprovação obrigatória do Lucas. A opção que impede aprovar a própria publicação fica desligada; a que permite ao administrador pular as regras também.
 - A `main` exige PR e bloqueia push forçado. O merge é só do Lucas, por regra escrita no `AGENTS.md`.
 - **Acesso dos agentes ao GitHub:** token restrito aos repositórios necessários, com o mínimo para enviar código, issues e PRs. Sem administração, publicações, fluxos, ambientes ou segredos. O Lucas aplica as mudanças nos fluxos. Nenhuma outra credencial dele com acesso ao `bufunfa` fica na VM.
+- **Acesso do assistente de chat:** o assistente que o Lucas usa fora da VM também grava no repositório, com o autor "Claude" e a autorização dele. Esse acesso não passa pelo token dos agentes. O primeiro ticket confere o que ele permite.
 - Mudança no banco que apaga dados recebe aviso destacado na PR. Antes de aprovar, conferir a data da última cópia diária.
 - **Servidor doméstico:** atualizado pelo Lucas, com um único comando. O app mostra a versão do serviço e avisa quando estiver desatualizada.
 
@@ -240,7 +249,7 @@ Critério de fronteira: **a categoria responde "no que gastei", nunca "por que g
 
 | Comportamento | Quando usar | O que o app faz |
 |---|---|---|
-| **Gera o lançamento** | Gasto que não aparece em nenhum arquivo importado (MercadoPago, PicPay, dinheiro) | Cria o lançamento real todo mês |
+| **Gera o lançamento** | Gasto que não aparece em nenhum arquivo importado (MercadoPago, PicPay) | Cria o lançamento real todo mês |
 | **Prevê e confere** | Gasto que aparece em fatura ou extrato (luz, internet) | Cria um lançamento **previsto**, substituído pelo real na importação. Se o real não aparecer, gera **alerta de pendência** |
 
 Qualquer lançamento ligado a um Recorrente aparece com a etiqueta "Recorrente".
@@ -256,7 +265,9 @@ Qualquer lançamento ligado a um Recorrente aparece com a etiqueta "Recorrente".
 | Fim ou reajuste | Encerra ou muda o valor a partir de um mês. O histórico fica |
 | Gera o lançamento | Entra no dia marcado, sem revisão. **Se a mesma cobrança vier em um arquivo, vale a importada, contada uma vez só.** O app avisa e sugere mudar para "Prevê e confere" |
 
-**Um previsto nunca soma no total do mês.** Aparece em Próximos meses e, com a etiqueta "Previsto", em Lançamentos.
+**Gasto recorrente em dinheiro** não usa "Gera o lançamento": o saque já conta como gasto, e os dois juntos somariam duas vezes.
+
+**Um previsto nunca soma por conta própria no total do mês.** Aparece em Próximos meses e, com a etiqueta "Previsto", em Lançamentos. Em "Por compra", o que soma é o valor da Compra parcelada, uma única vez, no mês da compra, mesmo que parte das parcelas ainda seja prevista. Exemplo: uma compra de R$ 1.000 em 10x soma R$ 1.000 no mês da compra e nada nos meses seguintes.
 
 ### Parcelas
 
@@ -289,7 +300,7 @@ Parcelas futuras nascem como **previstas**. Quando a fatura daquele mês é impo
 3. **Contagem dupla:** pagamento de fatura e transferências entre contas próprias são reconhecidos e marcados com o tipo correspondente, **fora dos totais**.
 4. **Regras automáticas:** categorizar um estabelecimento novo aplica a escolha a todos os lançamentos dele e **cria a regra** (com opção de desfazer).
 5. **Sugestão de recorrente:** mesmo estabelecimento com valor parecido em meses seguidos → sugerir marcar como Recorrente.
-6. **Salvar com pendências:** a revisão permite salvar com lançamentos sem categoria. Dúvida sobre parcela, tipo de crédito ou débito, ou lançamento repetido precisa de resposta antes.
+6. **Salvar com pendências:** a revisão permite salvar com lançamentos sem categoria. Dúvida sobre parcela, tipo de crédito ou débito, lançamento repetido ou valores iguais saindo e entrando em contas do Lucas precisa de resposta antes.
 7. **Importação automática sempre passa por revisão:** o que chega por e-mail fica na área de espera e **não entra nos gráficos** até o Lucas salvar.
 8. **Mesma fatura por dois caminhos:** se a fatura já foi importada à mão, a que chega por e-mail cai na regra de duplicidade (item 2), sem somar duas vezes.
 9. **Mesmo e-mail nunca é importado duas vezes**, ainda que o serviço reinicie no meio do processo ou que a fatura tenha sido salva, descartada ou excluída.
@@ -301,7 +312,7 @@ Parcelas futuras nascem como **previstas**. Quando a fatura daquele mês é impo
 | Caso | Por compra | Por fatura |
 |---|---|---|
 | Compra no cartão | Mês da compra | Mês da fatura |
-| Compra parcelada | Valor inteiro no mês da compra | Uma parcela em cada fatura |
+| Compra parcelada | Valor inteiro no mês da compra, uma única vez | Uma parcela em cada fatura |
 | Lançamento de extrato | Mês do lançamento | Mês do lançamento |
 | Estorno ou reembolso ligado a um gasto | Mês do gasto | Mês em que o crédito veio |
 | Estorno ou reembolso sem ligação | Mês do crédito | Mês em que o crédito veio |
@@ -355,7 +366,7 @@ Um mês está completo quando todas as Fontes acompanhadas por importação cobr
 | Tarifa devolvida, cashback creditado na conta | Tarifas e créditos, negativo |
 | Compra no débito ou Pix devolvidos | Estorno |
 | Pix, TED, boleto e débito automático para terceiros | Gasto |
-| Saque em dinheiro | Gasto, sem categoria até o Lucas escolher |
+| Saque em dinheiro | Gasto, sem categoria até o Lucas escolher. O que for pago com esse dinheiro não é lançado de novo |
 | Salário, Pix recebido, depósito, rendimento | Entrada |
 | Aplicação ou resgate de investimento | Transferência |
 | Pix ou TED entre contas do Lucas | Transferência, nos dois extratos |
@@ -364,7 +375,9 @@ Um mês está completo quando todas as Fontes acompanhadas por importação cobr
 | Parcela de empréstimo ou financiamento | O Lucas escolhe na revisão como contar, sem cálculo automático |
 | Crédito ou débito não reconhecido | Pergunta na revisão, antes de salvar |
 
-- **Transferência entre contas próprias:** automática depois que o Lucas confirma aquele destinatário uma vez. Sem regra, valor igual saindo de um extrato e entrando em outro em até 2 dias úteis vira pergunta. Destinatário novo aparece em "Precisam de categoria", com a opção "É uma conta minha". Cobre também contas não importadas.
+- **Transferência entre contas próprias:** automática depois que o Lucas confirma aquele destinatário uma vez. Cobre também contas não importadas. Sem essa confirmação:
+  - **Valor igual saindo de um extrato e entrando em outro em até 2 dias úteis:** vira pergunta, e **é preciso responder antes de salvar**. As respostas incluem que **não é transferência**; nesse caso, cada lançamento segue o tratamento normal da tabela acima.
+  - **Destinatário novo:** aparece em "Precisam de categoria", com a opção "É uma conta minha", **sem impedir salvar**.
 - **Pagamento de cartão não cadastrado:** a revisão avisa e oferece "Contar como gasto". Se o cartão é cadastrado e só falta a fatura, o aviso é para importá-la.
 - **Sobreposição:** a duplicidade é conferida **lançamento por lançamento, dentro da mesma conta**. No OFX, pelo código do lançamento, conferindo data e valor. No PDF, por data, valor, descrição e quantidade. Na dúvida, pergunta.
 - A revisão mostra quantos são novos e quantos já existiam, permite ver os pulados e incluir um deles.
@@ -399,6 +412,8 @@ Um mês está completo quando todas as Fontes acompanhadas por importação cobr
 - Vencimento que muda de mês; mês parcial e incompleto; nenhum mês completo.
 - Extratos sobrepostos; dois lançamentos iguais no mesmo dia.
 - Recorrente que gera lançamento e também aparece em um arquivo.
+- Compra com parcelas reais e previstas, somada uma única vez em "Por compra".
+- Valores iguais entre contas do Lucas, com a resposta de que é e de que não é transferência.
 - Falha no meio de salvar, substituir ou excluir, sem deixar nada pela metade.
 
 ---
@@ -539,7 +554,7 @@ Os wireframes atuais são anteriores a estas decisões. **Se divergirem deste do
 | Área | O que falta |
 |---|---|
 | Login | Entrar, código, cadastro dos dois autenticadores |
-| Revisão | Dúvida de parcela (com "Não sei"), parcela esperada que não veio, crédito ou débito não reconhecido, Fonte nova ou número novo, repetidos pulados, recorrente com valor fora do esperado, transferência, cartão não cadastrado, reembolso, descartar |
+| Revisão | Dúvida de parcela (com "Não sei"), parcela esperada que não veio, crédito ou débito não reconhecido, Fonte nova ou número novo, repetidos pulados, recorrente com valor fora do esperado, possível transferência (com a resposta de que não é), destinatário novo, cartão não cadastrado, reembolso, descartar |
 | Substituir e excluir | Comparação entre versões e confirmação |
 | Painel e Detalhe da categoria | "Por compra" como padrão, Parcial, Incompleto, "Só Nubank", "Tarifas e créditos", categoria negativa, média sem meses completos |
 | Lançamentos | Alcance da categoria, juntar e separar parcelas, ligações de estorno e reembolso |
@@ -700,6 +715,7 @@ As decisões que bloqueavam o MVP foram fechadas na entrevista. Estes temas não
 | Tema | O que decidir | Quando |
 |---|---|---|
 | Outros projetos na VM | O que usa as credenciais atuais do GitHub, antes de trocá-las | Primeiro ticket |
+| Acesso do assistente de chat | O que ele pode fazer no repositório, incluindo merge, publicações, fluxos e proteções, e se precisa ser limitado | Primeiro ticket |
 | Regras da rede privada | Como impedir que a VM alcance o servidor doméstico | Primeiro ticket |
 | Exemplos inventados no Git | O `.gitignore` bloqueia `.pdf`, `.ofx` e `.csv`. Definir onde ficam os exemplos sem abrir brecha para arquivos reais | Primeiro leitor |
 | Data das parcelas | Se cada banco mostra a data original ou a da cobrança. Depende dos arquivos anonimizados | Leitor de cada banco |
@@ -742,10 +758,11 @@ Cada versão já pode ser usada com dados reais.
 
 **A versão 1 deve ser o mais enxuta possível, nesta ordem:**
 
-1. **Configuração (primeiro ticket, antes de qualquer código):** token dos agentes, proteção da `main`, ambiente de produção, Cloudflare, rede da VM e prévia no celular, com passos que o Lucas consiga fazer pelo site. Antes de mudar, conferir o que os outros projetos dele usam. Termina com o teste de que o token **não** aprova publicação nem altera proteções.
+1. **Configuração (primeiro ticket, antes de qualquer código):** token dos agentes, proteção da `main`, ambiente de produção, Cloudflare, rede da VM e prévia no celular, com passos que o Lucas consiga fazer pelo site. Antes de mudar, conferir o que os outros projetos dele usam. Conferir também o acesso do assistente de chat ao repositório (seção 2). Termina com o teste de que o token **não** aprova publicação nem altera proteções.
 2. **Ferramenta de anonimização**, porque o leitor precisa de um exemplo.
-3. **Primeira entrega, de ponta a ponta com o mínimo:** login, importar uma fatura do Nubank e ver o total.
-4. O restante da versão 1. A cópia diária e o teste de recuperação do login ficam prontos **antes do uso com dados reais**.
+3. **Primeira entrega, de ponta a ponta com o mínimo:** login, importar uma fatura do Nubank e ver o total. É validada com uma **fatura inventada, no banco Teste**.
+4. **Cópia diária e teste de recuperação do login**, os tickets seguintes. O uso com dados reais só começa **depois dos dois**.
+5. O restante da versão 1.
 
 ### Modelo e esforço por tipo de trabalho
 
