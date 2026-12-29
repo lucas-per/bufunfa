@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>A3. Primeiro acesso — autenticador principal</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#1F1F1D}a:hover{color:#000000}
+</style>
+</head>
+<body>
+<div style="width: 390px; height: 1344px; box-sizing: border-box; display: flex; flex-direction: column; background: #FAFAF8; font-family: 'IBM Plex Sans', system-ui, sans-serif; color: #1F1F1D">
+<main style="display: flex; flex-direction: column; gap: 24px; padding: 32px 20px">
+<div style="min-height: 780px; display: flex; flex-direction: column; gap: 24px"><header style="display: flex; flex-direction: column; gap: 8px"><h1 style="margin: 0; font-size: 24px; line-height: 1.3; font-weight: 600">Cadastre o autenticador principal</h1><p style="margin: 0; font-size: 16px; line-height: 1.5; color: #5E5E59">Ele gera o código que você usa, junto com a senha, para entrar em cada aparelho.</p></header>
+<section style="display: flex; flex-direction: column; gap: 12px; padding: 16px; border: 1px solid #D6D6D1; border-radius: 12px; background: #FFFFFF"><h2 style="margin: 0; font-size: 16px; font-weight: 600">1. Adicione ao autenticador</h2>
+<p style="margin: 0; font-size: 14px; line-height: 1.5; color: #5E5E59">Neste mesmo celular: copie a chave e cole no app autenticador.</p>
+<div style="display: flex; flex-direction: column; gap: 8px"><p style="margin: 0; font-size: 14px; line-height: 1.5; font-weight: 500">Chave de cadastro</p>
+<div style="display: flex; align-items: center; gap: 12px"><p style="margin: 0; font-size: 16px; font-weight: 500; letter-spacing: 1px">ABCD EFGH IJKL MNOP</p>
+<button type="button" aria-label="Copiar chave" title="Copiar chave" style="flex: none; display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; box-sizing: border-box; padding: 0; border-radius: 8px; border: 1px solid #1F1F1D; background: #FFFFFF; color: #1F1F1D"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"></rect><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"></path></svg></button></div></div>
+<div style="display: flex; flex-direction: column; gap: 8px; margin-top: 20px"><p style="margin: 0; font-size: 14px; line-height: 1.5; font-weight: 500">QR Code</p>
+<div role="img" aria-label="QR Code para cadastrar o autenticador" style="align-self: center; width: 144px; height: 144px; box-sizing: border-box; border: 2px solid #8A8A84; border-radius: 8px; background: #EDEDE9; display: flex; align-items: center; justify-content: center; font-size: 14px; color: #5E5E59">QR Code</div>
+<p style="margin: 0; font-size: 14px; line-height: 1.5; color: #5E5E59">Em outro aparelho: leia o QR Code com o app autenticador.</p></div></section>
+<section style="display: flex; flex-direction: column; gap: 12px; padding: 16px; border: 1px solid #D6D6D1; border-radius: 12px; background: #FFFFFF"><h2 style="margin: 0; font-size: 16px; font-weight: 600">2. Confirme o código</h2>
+<div style="display: flex; flex-direction: column; gap: 8px"><label for="c5" style="font-size: 14px; font-weight: 500">Código de 6 dígitos</label><input id="c5" type="text" value="" inputmode="numeric" autocomplete="one-time-code" maxlength="6" aria-describedby="c5-t" style="width: 100%; min-height: 48px; box-sizing: border-box; padding: 0 12px; border: 1px solid #8A8A84; border-radius: 8px; background: #FFFFFF; color: #1F1F1D; font: inherit; font-size: 16px"><p id="c5-t" style="margin: 0; font-size: 14px; line-height: 1.4; color: #5E5E59">Use o código que apareceu para o Bufunfa.</p></div>
+<a href="a4-autenticador-reserva.html" style="display: flex; align-items: center; justify-content: center; min-height: 48px; box-sizing: border-box; padding: 0 16px; border-radius: 8px; border: 1px solid #1F1F1D; background: #1F1F1D; color: #FFFFFF; font: inherit; font-size: 16px; font-weight: 500; text-decoration: none; text-align: center">Confirmar código</a></section>
+</div>
+<section style="display: flex; flex-direction: column; gap: 24px; padding-top: 24px; border-top: 2px dashed #8A8A84"><h2 style="margin: 0; font-size: 12px; font-weight: 600; color: #5E5E59">ESTADOS DESTA TELA</h2><div style="display: flex; flex-direction: column; gap: 8px"><h3 style="margin: 0; font-size: 12px; font-weight: 600; color: #5E5E59">Chave copiada (toast)</h3><p style="margin: 0; padding: 12px 16px; border-radius: 8px; background: #1F1F1D; color: #FFFFFF; font-size: 14px; line-height: 1.4">Chave copiada.</p></div><div style="display: flex; flex-direction: column; gap: 8px"><h3 style="margin: 0; font-size: 12px; font-weight: 600; color: #5E5E59">Código errado</h3><div style="display: flex; flex-direction: column; gap: 8px"><label for="c6" style="font-size: 14px; font-weight: 500">Código de 6 dígitos</label><input id="c6" type="text" value="123456" inputmode="numeric" autocomplete="one-time-code" maxlength="6" aria-invalid="true" aria-describedby="c6-t" style="width: 100%; min-height: 48px; box-sizing: border-box; padding: 0 12px; border: 2px solid #1F1F1D; border-radius: 8px; background: #FFFFFF; color: #1F1F1D; font: inherit; font-size: 16px"><p id="c6-t" style="margin: 0; font-size: 14px; line-height: 1.4; font-weight: 500"><span aria-hidden="true">⚠ </span>Código incorreto ou vencido. Digite o código que aparece agora.</p></div></div><div style="display: flex; flex-direction: column; gap: 8px"><h3 style="margin: 0; font-size: 12px; font-weight: 600; color: #5E5E59">Saiu antes de confirmar</h3><p style="margin: 0; font-size: 14px; line-height: 1.5; color: #5E5E59">Nada fica cadastrado. No próximo acesso, esta tela aparece de novo, com outra chave.</p></div></section>
+</main>
+</div>
+</body>
+</html>
