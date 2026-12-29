@@ -1,10 +1,19 @@
 # Bufunfa — especificação do MVP
 
-Nome do app na interface, por enquanto: **Controle de gastos**.
+Nome do app na interface: **Bufunfa**.
 
-Versão 8 · 29/12/2026 · Autor: Lucas
+Versão 9 · 29/12/2026 · Autor: Lucas
 
 Documento de referência para o planejamento e a implementação. Reúne os requisitos e as decisões fechadas na fase de design. Wireframes de baixa fidelidade em `docs/wireframes/` (abrir os `.html` no navegador).
+
+**O que mudou na versão 9:** decisões tomadas na aprovação dos wireframes da primeira entrega:
+
+- o nome na interface passa a ser Bufunfa;
+- o cadastro do autenticador reserva pode ficar para depois (seção 2);
+- sem internet, o app só avisa (seção 2);
+- "Esqueci minha senha" fica para depois do MVP (seção 10);
+- outras pessoas poderão hospedar a própria cópia: nada pessoal fixo no código, e cada registro tem um dono (seções 5 e 10);
+- campos de senha permitem mostrar o que foi digitado, o que o Text field precisa aceitar (seção 9).
 
 **O que mudou na versão 8:** lacunas encontradas ao escrever a spec da versão 1:
 
@@ -119,6 +128,9 @@ O código circula pelo GitHub. As faturas reais, não.
 - E-mail, senha e código de 6 dígitos de um autenticador, pedido ao entrar em cada aparelho.
 - **O banco exige o código**, não só a tela: a conta do Lucas com senha e sem código não lê nem grava nada.
 - O app pede o cadastro de **dois autenticadores**, um deles de reserva e, de preferência, fora do celular. Os códigos de recuperação do Supabase para apps ainda constam como experimentais; não depender deles.
+- No primeiro acesso, o reserva **pode ficar para depois**. O Painel mostra um aviso fixo até ele ser cadastrado. O teste de recuperação continua exigindo os dois.
+- **Sem internet, o app só avisa.** Nenhum gasto fica guardado no aparelho para consulta.
+- Até existir "Esqueci minha senha" (seção 10), o ticket do login propõe e testa como recuperar uma senha esquecida.
 - O cadastro de novas contas fica desligado.
 - A sessão dura até o Lucas sair, em cada aparelho. Prazo automático só existe no plano pago.
 - Ajustes › Conta permite **"Sair dos outros aparelhos"**, trocar a senha e remover um autenticador. Um aparelho desconectado assim ainda pode ter acesso por até 1 hora, a validade padrão da autorização já emitida.
@@ -224,6 +236,8 @@ Critério de fronteira: **a categoria responde "no que gastei", nunca "por que g
 | **Categoria** | Nome, cor, ícone, ordem | As 10 categorias |
 | **Regra** | Estabelecimento (ou quem recebeu o pagamento) → categoria | Categorização automática |
 | **Recorrente** | Nome, valor, dia, categoria, Fonte, comportamento, valor fixo ou variável, periodicidade, encerramento | Gastos que se repetem |
+
+**Cada registro tem um dono** (o usuário autenticado), e as regras de acesso do banco só liberam o registro ao dono, com o segundo fator. Hoje há um usuário só.
 
 ### Instituição e Fonte
 
@@ -590,9 +604,10 @@ Navegação com 4 itens: **Painel, Lançamentos, Importar, Ajustes.** Barra infe
 
 Os wireframes atuais são anteriores a estas decisões. **Se divergirem deste documento, vale este documento.** O que falta é rascunhado antes de cada etapa, e o Lucas ajusta e aprova (seção 12).
 
+**Primeira entrega:** os arquivos `a1` a `a10` em `docs/wireframes/` estão aprovados e cobrem login, importação, total, Conta e aviso da cópia. Valem para celular e computador.
+
 | Área | O que falta |
 |---|---|
-| Login | Entrar, código, cadastro dos dois autenticadores |
 | Revisão | Dúvida de parcela (com "Não sei"), parcela esperada que não veio, crédito ou débito não reconhecido, Fonte nova ou número novo, duas faturas no mesmo mês (com ajuste do mês de referência), repetidos pulados, recorrente com valor fora do esperado, possível transferência (com a resposta de que não é), destinatário novo, cartão não cadastrado, reembolso, descartar, categoria em grupo |
 | Fila de revisão | Várias faturas aguardando, revisão já começada, escolha não gravada, revisão mudada, salva ou descartada em outro aparelho, confirmação de descarte |
 | Substituir e excluir | Comparação entre versões e confirmação |
@@ -604,7 +619,7 @@ Os wireframes atuais são anteriores a estas decisões. **Se divergirem deste do
 
 **Arquivo não reconhecido** — Título: Não foi possível reconhecer este arquivo · Texto: O app lê faturas do Nubank, C6 e Itaú e extratos do Banco do Brasil, C6 e Itaú. · Botão: Escolher outro arquivo
 
-Na versão 1, que só lê o Nubank, o texto de "Arquivo não reconhecido" passa a ser "Por enquanto, o app lê só faturas do Nubank.", e o de "Painel vazio", "Importe uma fatura do Nubank para ver seus gráficos." (a confirmar no ticket de wireframes). O de "Nada aguardando revisão" também muda, porque nada chega por e-mail antes da versão 4.
+Na versão 1, que só lê o Nubank, o texto de "Arquivo não reconhecido" passa a ser "Por enquanto, o app lê só faturas do Nubank.", e o de "Painel vazio", "Importe uma fatura do Nubank para ver seus gráficos." Na primeira entrega, que ainda não tem gráficos, "Importe uma fatura do Nubank para ver o total." O de "Nada aguardando revisão" também muda, porque nada chega por e-mail antes da versão 4.
 
 **PDF com senha (nenhuma senha salva funcionou)** — Título: Esta fatura tem senha · Label: Senha do PDF · Helper: Use a senha definida pelo banco. · Checkbox: Lembrar esta senha · Erro: Senha incorreta. Confira a regra de senha do banco que enviou a fatura. · Botão: Abrir fatura
 
@@ -648,7 +663,7 @@ Na versão 1, que só lê o Nubank, o texto de "Arquivo não reconhecido" passa 
 
 | Prioridade | Componente | Já tem tokens? | Onde é usado |
 |---|---|---|---|
-| 1 · antes da versão 1 | Text field | Sim | Login, busca, senha do PDF |
+| 1 · antes da versão 1 | Text field (aceita um botão no fim, para "Mostrar" a senha) | Sim | Login, busca, senha do PDF |
 | 1 | Alert (aviso fixo na tela) | Não | Total não confere, mês parcial, servidor sem contato |
 | 1 | List item | Não | Ajustes, lançamentos, histórico |
 | 1 | Navigation bar | Não | Todas as telas |
@@ -735,6 +750,8 @@ Já bastam: button, accordion e toast. **Precisam existir no UaiUI antes da vers
 
 | Item | Preparação exigida agora |
 |---|---|
+| "Esqueci minha senha" | Nenhuma. Depois, telas e envio de e-mail, sem dispensar o código do autenticador |
+| Outras pessoas hospedarem a própria cópia | Endereços, contas, chaves e nomes vêm da configuração, nunca fixos no código; cada registro tem um dono |
 | Lançamentos manuais | Campo "origem" no lançamento; vínculo com importação opcional. Depois, só um formulário |
 | Marcadores ("por quê") | Estrutura no banco, sem tela |
 | Telas e gráficos de entradas | Entradas já importadas e guardadas com o tipo correto |
