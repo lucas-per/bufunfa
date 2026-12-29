@@ -12,7 +12,8 @@ Documento de referência para o planejamento e a implementação. Reúne os requ
 - a edição de categorias fica para a versão 2 (seções 4, 9, 11 e 12);
 - a cópia diária pode gravar só o registro da própria execução (seções 2 e 8);
 - revisão em fila, que pode ser pausada e continuada em outro aparelho, com a **área de espera já na versão 1** (seções 5, 6, 8, 9 e 12);
-- categorização em grupo, por estabelecimento, e regras que já valem para as faturas ainda não salvas (seção 6).
+- categorização em grupo, por estabelecimento, e regras que já valem para as faturas ainda não salvas (seção 6);
+- cinco pontos da entrevista que tinham ficado de fora: meses antes do início do histórico, correção de descrições nas regras, perguntas que impedem salvar, encerramento de Fontes na versão 2 e reembolso além do Pix (seções 5, 6 e 12).
 
 **Na versão 7:** cinco esclarecimentos feitos antes do `/to-spec`:
 
@@ -228,8 +229,8 @@ Critério de fronteira: **a categoria responde "no que gastei", nunca "por que g
 
 - Uma Instituição (C6) tem uma ou mais Fontes (cartão C6, conta C6). Na interface, as Fontes aparecem como **"Cartões e contas"**, em uma lista única agrupada por instituição.
 - Cartão virtual e adicional que vêm na mesma fatura pertencem à mesma Fonte. O final usado fica anotado em cada lançamento.
-- Final desconhecido vira pergunta na revisão: é uma Fonte nova ou **"É o mesmo cartão com número novo"**. O app não cria Fonte sozinho. Cartão substituído continua sendo a mesma Fonte, com o histórico e as parcelas.
-- O Lucas define quais Fontes são acompanhadas e pode encerrar uma a partir de um mês. O histórico continua nos gráficos.
+- Final desconhecido vira pergunta na revisão, que precisa de resposta antes de salvar: é uma Fonte nova ou **"É o mesmo cartão com número novo"**. O app não cria Fonte sozinho. Cartão substituído continua sendo a mesma Fonte, com o histórico e as parcelas.
+- O Lucas define quais Fontes são acompanhadas e pode encerrar uma a partir de um mês (versão 2). O histórico continua nos gráficos.
 
 ### Lançamento
 
@@ -245,7 +246,7 @@ Critério de fronteira: **a categoria responde "no que gastei", nunca "por que g
 |---|---|---|
 | **Gasto** | Compra, Pix, TED, boleto ou débito automático para terceiros, saque | Sim |
 | **Estorno** | Devolução de uma compra | Sim, como gasto negativo na categoria da compra |
-| **Reembolso** | Pix recebido que cobre parte ou todo um gasto | Sim, como gasto negativo na categoria do gasto |
+| **Reembolso** | Dinheiro recebido que cobre parte ou todo um gasto: Pix de alguém, ou devolução de empresa ou plano de saúde | Sim, como gasto negativo na categoria do gasto |
 | **Tarifas e créditos** | Tarifas, juros, multa, IOF, anuidade, cashback, descontos e ajustes do banco | Sim, em linha própria, fora das categorias |
 | **Entrada** | Salário, Pix recebido, depósito, rendimento | Não |
 | **Pagamento de fatura** | Quitação total ou parcial do cartão | Não |
@@ -309,7 +310,7 @@ Parcelas futuras nascem como **previstas**. Quando a fatura daquele mês é impo
 3. **Contagem dupla:** pagamento de fatura e transferências entre contas próprias são reconhecidos e marcados com o tipo correspondente, **fora dos totais**.
 4. **Regras automáticas:** categorizar um estabelecimento novo aplica a escolha a todos os lançamentos dele e **cria a regra** (com opção de desfazer).
 5. **Sugestão de recorrente:** mesmo estabelecimento com valor parecido em meses seguidos → sugerir marcar como Recorrente.
-6. **Salvar com pendências:** a revisão permite salvar com lançamentos sem categoria. Dúvida sobre parcela, tipo de crédito ou débito, lançamento repetido ou valores iguais saindo e entrando em contas do Lucas precisa de resposta antes.
+6. **Salvar com pendências:** a revisão permite salvar com lançamentos sem categoria. Dúvida sobre parcela, tipo de crédito ou débito, lançamento repetido, valores iguais saindo e entrando em contas do Lucas, Fonte desconhecida ou duas faturas no mesmo mês precisa de resposta antes.
 7. **Toda importação passa por revisão:** o que foi enviado à mão ou chegou por e-mail fica na área de espera e **não entra nos gráficos** até o Lucas salvar.
 8. **Mesma fatura por dois caminhos:** se a fatura já foi importada à mão, a que chega por e-mail cai na regra de duplicidade (item 2), sem somar duas vezes.
 9. **Mesmo e-mail nunca é importado duas vezes**, ainda que o serviço reinicie no meio do processo ou que a fatura tenha sido salva, descartada ou excluída.
@@ -343,13 +344,15 @@ Parcelas futuras nascem como **previstas**. Quando a fatura daquele mês é impo
 | Estorno ou reembolso ligado a um gasto | Mês do gasto | Mês em que o crédito veio |
 | Estorno ou reembolso sem ligação | Mês do crédito | Mês em que o crédito veio |
 
-- **Mês da fatura = mês do vencimento habitual.** Se o vencimento muda por fim de semana ou feriado, vale o mês da data habitual mais próxima: com vencimento no dia 31, a fatura adiada para 2 de novembro é a de outubro. Se um cartão ficar com duas faturas no mesmo mês, o app pergunta.
+- **Mês da fatura = mês do vencimento habitual.** Se o vencimento muda por fim de semana ou feriado, vale o mês da data habitual mais próxima: com vencimento no dia 31, a fatura adiada para 2 de novembro é a de outubro. Se um cartão ficar com duas faturas no mesmo mês, o app pergunta antes de salvar e permite **ajustar o mês de referência** de qualquer uma das duas, ou manter ambas no mesmo mês. O ajuste muda só o mês em "Por fatura"; as datas das compras não mudam.
 - **Próximos meses** não muda com a alternância.
 - O Painel abre no **mês anterior**.
 
 ### Mês parcial e incompleto
 
 Um mês está completo quando todas as Fontes acompanhadas por importação cobrem do primeiro ao último dia. Vale nas duas visões. Fonte que só tem Recorrente que gera lançamento (MercadoPago, PicPay) não entra nessa conta, e Fonte encerrada só conta até o mês do encerramento.
+
+**Antes do início do histórico:** os meses anteriores à primeira fatura importada de uma Fonte não contam como parciais por causa dela. Também não são completos: ficam fora da média e da comparação. Se um desses meses tiver algum valor, como o de uma compra parcelada antiga, o app explica que o histórico começa depois. Importar uma fatura mais antiga recua o início. O mês coberto só em parte pela primeira fatura continua Parcial.
 
 | Etiqueta | Quando | Ação |
 |---|---|---|
@@ -373,8 +376,9 @@ Um mês está completo quando todas as Fontes acompanhadas por importação cobr
 
 ### Reembolso
 
-- Marcado pelo Lucas: um Pix recebido é entrada até ele dizer o contrário. **Nunca trava a revisão.**
-- Cada Pix cobre um gasto; um gasto pode receber vários. O que passar do valor do gasto conta como entrada.
+- Vale para Pix de alguém e para dinheiro devolvido por empresa ou plano de saúde, por Pix, TED ou depósito.
+- Marcado pelo Lucas: o dinheiro recebido é entrada até ele dizer o contrário. **Nunca trava a revisão.**
+- Cada recebimento cobre um gasto; um gasto pode ter vários. O que passar do valor do gasto conta como entrada.
 - Sem gasto ligado, escolhe-se a categoria. A ligação pode ser desfeita.
 
 ### Tarifas e créditos
@@ -417,7 +421,7 @@ Um mês está completo quando todas as Fontes acompanhadas por importação cobr
 - **Regra criada em uma revisão vale na hora**, inclusive para as outras faturas ainda não salvas, sem mudar o que foi escolhido à mão nelas. Se aquela revisão for descartada, a regra continua valendo.
 - **Desfazer** restaura as categorias e a regra anterior. Aparece no aviso após salvar e fica na regra, em Ajustes › Regras, até a próxima mudança dela.
 - **"Perguntar sempre":** para lojas que vendem de tudo. Não ganha regra, a caixa de alcance não aparece e o lançamento vem sempre em "Precisam de categoria".
-- **Reconhecimento do estabelecimento:** ignora parcela, códigos e cidade. Prefixo de intermediador de pagamento não conta como nome. Ajustes › Regras mostra as descrições que cada regra pegou.
+- **Reconhecimento do estabelecimento:** ignora parcela, códigos e cidade. Prefixo de intermediador de pagamento não conta como nome. Ajustes › Regras mostra as descrições que cada regra pegou e permite **corrigir** uma que tenha entrado por engano. A correção atualiza os lançamentos daquela descrição, menos os marcados como "só este".
 - **Duas regras possíveis:** vale a mais específica ("Uber Eats" ganha de "Uber").
 - **Pix, boleto e transferência:** a regra considera quem recebeu, não o texto do tipo de pagamento. Sem esse nome, não cria regra.
 
@@ -426,7 +430,7 @@ Um mês está completo quando todas as Fontes acompanhadas por importação cobr
 | Ação | O que acontece |
 |---|---|
 | **Substituir importação** | O que coincide mantém categoria, nome e ligações. A revisão mostra o que entrou, mudou e sumiu, antes de salvar |
-| **Excluir importação** | Definitiva. A confirmação diz quantos lançamentos saem, quantos têm ajustes do Lucas e quais ligações são afetadas. Parcelas e recorrentes voltam a previsto; Pix de reembolso volta a ser entrada |
+| **Excluir importação** | Definitiva. A confirmação diz quantos lançamentos saem, quantos têm ajustes do Lucas e quais ligações são afetadas. Parcelas e recorrentes voltam a previsto; o recebimento ligado como reembolso volta a ser entrada |
 | **Descartar fatura** | Tira da área de espera uma fatura ainda não salva, enviada à mão ou recebida por e-mail. Pede confirmação |
 
 - Cada ação é única: acontece inteira ou não acontece. O mesmo vale para salvar uma revisão.
@@ -438,6 +442,9 @@ Um mês está completo quando todas as Fontes acompanhadas por importação cobr
 - Parcelas importadas fora de ordem, com centavos de diferença, sem data original, e compras idênticas no mesmo dia e lugar.
 - Estorno total, parcial e de compra parcelada com parcelas ainda cobradas; antecipação de parcelas.
 - Vencimento que muda de mês; mês parcial e incompleto; nenhum mês completo.
+- Duas faturas no mesmo mês, com o mês de referência ajustado e com as duas mantidas; Fonte desconhecida impede salvar até a resposta.
+- Meses antes da primeira fatura, com e sem valor, e início que recua ao importar uma fatura mais antiga.
+- Descrição corrigida em uma regra, sem mudar o que foi marcado como "só este".
 - Extratos sobrepostos; dois lançamentos iguais no mesmo dia.
 - Recorrente que gera lançamento e também aparece em um arquivo.
 - Compra com parcelas reais e previstas, somada uma única vez em "Por compra".
@@ -586,10 +593,10 @@ Os wireframes atuais são anteriores a estas decisões. **Se divergirem deste do
 | Área | O que falta |
 |---|---|
 | Login | Entrar, código, cadastro dos dois autenticadores |
-| Revisão | Dúvida de parcela (com "Não sei"), parcela esperada que não veio, crédito ou débito não reconhecido, Fonte nova ou número novo, repetidos pulados, recorrente com valor fora do esperado, possível transferência (com a resposta de que não é), destinatário novo, cartão não cadastrado, reembolso, descartar, categoria em grupo |
+| Revisão | Dúvida de parcela (com "Não sei"), parcela esperada que não veio, crédito ou débito não reconhecido, Fonte nova ou número novo, duas faturas no mesmo mês (com ajuste do mês de referência), repetidos pulados, recorrente com valor fora do esperado, possível transferência (com a resposta de que não é), destinatário novo, cartão não cadastrado, reembolso, descartar, categoria em grupo |
 | Fila de revisão | Várias faturas aguardando, revisão já começada, escolha não gravada, revisão mudada, salva ou descartada em outro aparelho, confirmação de descarte |
 | Substituir e excluir | Comparação entre versões e confirmação |
-| Painel e Detalhe da categoria | "Por compra" como padrão, Parcial, Incompleto, "Só Nubank", "Tarifas e créditos", categoria negativa, média sem meses completos |
+| Painel e Detalhe da categoria | "Por compra" como padrão, Parcial, Incompleto, "Só Nubank", mês antes do início do histórico, "Tarifas e créditos", categoria negativa, média sem meses completos |
 | Lançamentos | Alcance da categoria, juntar e separar parcelas, ligações de estorno e reembolso |
 | Ajustes | Cartões e contas, edição de Regras e de Recorrentes, Conta (aparelhos e autenticadores) |
 
@@ -785,7 +792,7 @@ Cada versão já pode ser usada com dados reais.
 | Versão | O que entrega |
 |---|---|
 | **1. Vejo meus gastos** | Só Nubank: login, anonimização, leitor, revisão em fila com categorias e parcelas, que continua em outro aparelho, estornos (como gasto negativo), Tarifas e créditos, reconhecimento de pagamento de fatura, mês parcial, substituir e excluir importação, Painel e Lançamentos básicos, cópia diária e, por último, Detalhe da categoria |
-| **2. Todas as fontes** | Faturas do C6 e Itaú, extratos, transferências, reembolsos, ligação de estornos, fontes antigas, edição de categorias |
+| **2. Todas as fontes** | Faturas do C6 e Itaú, extratos, transferências, reembolsos, ligação de estornos, fontes antigas, encerramento de Fontes, edição de categorias |
 | **3. O que vem pela frente** | Recorrentes, MercadoPago e PicPay, Próximos meses |
 | **4. Chega sozinho** | Importação automática por e-mail |
 

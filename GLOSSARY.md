@@ -60,7 +60,7 @@ Devolução de uma compra. Desconta da **Categoria** dela.
 _Evitar_: reembolso, crédito
 
 **Reembolso**:
-Pix recebido que o Lucas marca como cobertura de um **Gasto**, como a parte de alguém em uma conta dividida.
+Dinheiro recebido que o Lucas marca como cobertura de um **Gasto**, como a parte de alguém em uma conta dividida ou a devolução de um plano de saúde.
 _Evitar_: estorno
 
 **Tarifas e créditos**:
@@ -119,7 +119,7 @@ Visão que conta cada **Gasto** no mês em que foi feito, com a **Compra parcela
 Visão que conta cada **Gasto** no **Mês da fatura**, com uma **Parcela** por vez.
 
 **Mês da fatura**:
-Mês do vencimento habitual do cartão, ainda que o banco adie a data.
+Mês do vencimento habitual do cartão, ainda que o banco adie a data. O Lucas pode ajustá-lo quando duas **Faturas** caem no mesmo mês.
 _Evitar_: mês de fechamento, competência
 
 **Parcial**:
