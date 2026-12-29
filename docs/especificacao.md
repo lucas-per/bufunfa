@@ -2,11 +2,17 @@
 
 Nome do app na interface, por enquanto: **Controle de gastos**.
 
-Versão 7 · 29/12/2026 · Autor: Lucas
+Versão 8 · 29/12/2026 · Autor: Lucas
 
 Documento de referência para o planejamento e a implementação. Reúne os requisitos e as decisões fechadas na fase de design. Wireframes de baixa fidelidade em `docs/wireframes/` (abrir os `.html` no navegador).
 
-**O que mudou na versão 7:** cinco esclarecimentos feitos antes do `/to-spec`:
+**O que mudou na versão 8:** três lacunas encontradas ao escrever a spec da versão 1:
+
+- o Detalhe da categoria é o último item da versão 1 e pode ser cortado sem afetar o resto (seção 12);
+- a edição de categorias fica para a versão 2 (seções 4, 9, 11 e 12);
+- a cópia diária pode gravar só o registro da própria execução (seções 2 e 8).
+
+**Na versão 7:** cinco esclarecimentos feitos antes do `/to-spec`:
 
 - parcelas previstas e o valor inteiro da compra em "Por compra" (seções 5 e 6);
 - gasto recorrente em dinheiro, já contado pelo saque (seções 5 e 6);
@@ -139,7 +145,7 @@ O código circula pelo GitHub. As faturas reais, não.
 ### Cópia diária
 
 - O servidor doméstico baixa uma cópia dos dados **1 vez por dia** e guarda as últimas **30**.
-- Usa um acesso **só de leitura**, em um serviço separado da importação.
+- Usa um acesso **só de leitura aos dados**, em um serviço separado da importação. **A única gravação permitida é o registro da própria execução:** quando rodou e se deu certo. É por ele que o app sabe se a cópia falhou.
 - **Não inclui as senhas de PDF.** Em caso de perda, elas são cadastradas de novo.
 - Se a cópia falhar por mais de **48 horas**, o app avisa.
 - O ticket só termina depois de um **teste de restauração** com dados fictícios.
@@ -184,7 +190,7 @@ O leitor do plano B só é criado se o PDF daquele banco não funcionar bem.
 
 ## 4. Categorias
 
-Dez categorias iniciais, já cadastradas no primeiro uso, editáveis em Ajustes:
+Dez categorias iniciais, já cadastradas no primeiro uso. A edição, em Ajustes, entra na versão 2:
 
 **Alimentação, Mercado, Casa, Trabalho, Carro, Saúde, Pets, Lazer, Educação, Outros.**
 
@@ -471,7 +477,7 @@ O que chega por e-mail fica em uma **área separada** dos lançamentos salvos (`
 - Passar para a área definitiva é **uma operação única**: ou tudo é salvo, ou nada.
 - Depois de salvar ou descartar, os lançamentos saem da área de espera. Fica um **registro mínimo** (identificador do e-mail ou do arquivo e a situação), para o serviço não importar de novo.
 - O serviço entra com conta própria, sem código de autenticador. Isso não amplia o que ele pode fazer: o banco verifica quem pede.
-- **Testes de permissão** tentam fazer o proibido e precisam falhar. Cobrem também o que o serviço pode fazer só nos próprios registros, a conta do Lucas sem o código, o cadastro de autenticador só com a senha e o acesso da cópia diária.
+- **Testes de permissão** tentam fazer o proibido e precisam falhar. Cobrem também o que o serviço pode fazer só nos próprios registros, a conta do Lucas sem o código, o cadastro de autenticador só com a senha e o acesso da cópia diária, que não pode ler as senhas de PDF nem gravar nada além do registro da própria execução.
 
 ### Falhas que o app precisa mostrar
 
@@ -538,7 +544,7 @@ Navegação com 4 itens: **Painel, Lançamentos, Importar, Ajustes.** Barra infe
 | # | Tela | Wireframe | Conteúdo |
 |---|---|---|---|
 | 1 | Painel | `Main` / `DesktopPainel` | Seletor de mês, que abre no mês anterior; alternância Por compra (padrão)/Por fatura; etiqueta Parcial ou Incompleto; aviso de pendências (só quando existir), incluindo faturas aguardando revisão e falhas da importação automática; total do mês com variação; evolução mensal (12 barras, meses por inicial + faixa de ano); por categoria (barras horizontais, toque abre o detalhe) e linha "Tarifas e créditos"; próximos meses (barras empilhadas parcelas × recorrentes) |
-| 1b | Painel, primeiro uso | `PainelVazio` | Estado vazio com CTA "Importar arquivo" e link para revisar categorias |
+| 1b | Painel, primeiro uso | `PainelVazio` | Estado vazio com CTA "Importar arquivo" e link para revisar categorias (o link entra na versão 2, com a edição) |
 | 2 | Detalhe da categoria | `Categoria` | Gasto do mês e média de 6 meses; gráfico mês a mês com linha da média; lançamentos do mês |
 | 3 | Lançamentos | `Lancamentos` | Busca; filtros (mês, categoria, instituição, tipo, padrão "gastos"); lista agrupada por dia; etiquetas Recorrente, Parcela X de Y, Previsto, Sem categoria; detalhe em painel inferior (trocar categoria, marcar recorrente, ver descrição original) |
 | 4a | Importar, envio | `ImportarEnvio` | Escolher ou arrastar vários arquivos; o que o app lê; progresso por arquivo |
@@ -723,8 +729,8 @@ As decisões que bloqueavam o MVP foram fechadas na entrevista. Estes temas não
 | Comportamento sem internet | O que o app mostra e o que continua funcionando | Versão 1 |
 | Tema claro e escuro | Se entra no MVP e se segue o sistema | Versão 1 |
 | Textos dos estados novos | Redação, com a skill `ux-microcopy` | Wireframes de cada etapa |
-| Excluir ou juntar categorias | O que acontece com lançamentos e regras | Tela de Categorias |
-| Cores e ícones das categorias | Conjunto inicial e edição | Tela de Categorias |
+| Excluir ou juntar categorias | O que acontece com lançamentos e regras | Tela de Categorias (versão 2) |
+| Cores e ícones das categorias | Conjunto inicial, fixo, na versão 1; edição na versão 2 | Wireframes da versão 1 e Tela de Categorias (versão 2) |
 | Arquivo que o C6 envia por e-mail | Em que formato chega e como abri-lo, se tiver senha | Versão 2 |
 | Receber por "Compartilhar" no Android | Em qual versão entra | Versão 2 |
 | Anexos do e-mail | Limite de tamanho e checagem do remetente | Versão 4 |
@@ -751,8 +757,8 @@ Cada versão já pode ser usada com dados reais.
 
 | Versão | O que entrega |
 |---|---|
-| **1. Vejo meus gastos** | Só Nubank: login, anonimização, leitor, revisão com categorias e parcelas, estornos (como gasto negativo), Tarifas e créditos, reconhecimento de pagamento de fatura, mês parcial, substituir e excluir importação, Painel e Lançamentos básicos, cópia diária |
-| **2. Todas as fontes** | Faturas do C6 e Itaú, extratos, transferências, reembolsos, ligação de estornos, fontes antigas |
+| **1. Vejo meus gastos** | Só Nubank: login, anonimização, leitor, revisão com categorias e parcelas, estornos (como gasto negativo), Tarifas e créditos, reconhecimento de pagamento de fatura, mês parcial, substituir e excluir importação, Painel e Lançamentos básicos, cópia diária e, por último, Detalhe da categoria |
+| **2. Todas as fontes** | Faturas do C6 e Itaú, extratos, transferências, reembolsos, ligação de estornos, fontes antigas, edição de categorias |
 | **3. O que vem pela frente** | Recorrentes, MercadoPago e PicPay, Próximos meses |
 | **4. Chega sozinho** | Importação automática por e-mail |
 
@@ -762,7 +768,8 @@ Cada versão já pode ser usada com dados reais.
 2. **Ferramenta de anonimização**, porque o leitor precisa de um exemplo.
 3. **Primeira entrega, de ponta a ponta com o mínimo:** login, importar uma fatura do Nubank e ver o total. É validada com uma **fatura inventada, no banco Teste**.
 4. **Cópia diária e teste de recuperação do login**, os tickets seguintes. O uso com dados reais só começa **depois dos dois**.
-5. O restante da versão 1.
+5. O restante da versão 1, com as dez categorias prontas, sem edição.
+6. **Detalhe da categoria**, por último: gráfico mês a mês, média de 6 meses e lançamentos do mês. **Pode ser cortado sem afetar o resto:** até ele existir, tocar em uma categoria no Painel abre Lançamentos, com o filtro dela e do mês.
 
 ### Modelo e esforço por tipo de trabalho
 
