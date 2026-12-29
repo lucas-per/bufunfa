@@ -2,11 +2,13 @@
 
 Nome do app na interface: **Bufunfa**.
 
-Versão 9 · 29/12/2026 · Autor: Lucas
+Versão 10 · 29/12/2026 · Autor: Lucas
 
 Documento de referência para o planejamento e a implementação. Reúne os requisitos e as decisões fechadas na fase de design. Wireframes de baixa fidelidade em `docs/wireframes/` (abrir os `.html` no navegador).
 
-**O que mudou na versão 9:** decisões tomadas na aprovação dos wireframes da primeira entrega:
+**O que mudou na versão 10:** dois temas da seção 11 foram decididos. O app só avisa quando está sem internet, e o tema claro ou escuro segue o sistema (seção 2).
+
+**Na versão 9:** decisões tomadas na aprovação dos wireframes da primeira entrega:
 
 - o nome na interface passa a ser Bufunfa;
 - o cadastro do autenticador reserva pode ficar para depois (seção 2);
@@ -102,6 +104,7 @@ Pode ser unido no futuro ao **planejador financeiro** (projeções de longo praz
 | Linguagem | **TypeScript** no app, no leitor e no servidor | Permite um só leitor nos dois lugares |
 | Interface | **React** | Mais documentação e bibliotecas de comportamento acessível |
 | Comportamento dos componentes | **Base UI** (`@base-ui/react`), sem visual próprio | Mantém os atributos ARIA no elemento visível, como o UaiUI já usa |
+| Tema claro e escuro | Segue o sistema, **sem botão para trocar** | O UaiUI já traz os dois temas |
 | Gráficos | Desenhados no próprio app, com os tokens do UaiUI | São poucos e simples: barras e uma linha de média |
 | Leitor de arquivos | **Módulo independente da interface**, que roda no navegador e em Node | Usado no app, no servidor e na ferramenta de anonimização |
 | Hospedagem | **Cloudflare Workers** (arquivos estáticos), em um subdomínio do Lucas | O endereço é público, mas os dados ficam atrás do login |
@@ -777,14 +780,14 @@ As decisões que bloqueavam o MVP foram fechadas na entrevista. Estes temas não
 | Exemplos inventados no Git | O `.gitignore` bloqueia `.pdf`, `.ofx` e `.csv`. Definir onde ficam os exemplos sem abrir brecha para arquivos reais | Primeiro leitor |
 | Data das parcelas | Se cada banco mostra a data original ou a da cobrança. Depende dos arquivos anonimizados | Leitor de cada banco |
 | Data de fechamento | Se cada fatura a informa e, se não informar, como saber o período coberto para marcar o mês como Parcial | Leitor de cada banco |
-| Comportamento sem internet | O que o app mostra e o que continua funcionando | Versão 1 |
-| Tema claro e escuro | Se entra no MVP e se segue o sistema | Versão 1 |
 | Textos dos estados novos | Redação, com a skill `ux-microcopy` | Wireframes de cada etapa |
 | Excluir ou juntar categorias | O que acontece com lançamentos e regras | Tela de Categorias (versão 2) |
 | Cores e ícones das categorias | Conjunto inicial, fixo, na versão 1; edição na versão 2 | Wireframes da versão 1 e Tela de Categorias (versão 2) |
 | Arquivo que o C6 envia por e-mail | Em que formato chega e como abri-lo, se tiver senha | Versão 2 |
 | Receber por "Compartilhar" no Android | Em qual versão entra | Versão 2 |
 | Anexos do e-mail | Limite de tamanho e checagem do remetente | Versão 4 |
+
+**Já decididos:** comportamento sem internet (seção 2, "Login e sessão") e tema claro e escuro (seção 2, "Tecnologia").
 
 Se um tema mudar uma regra deste documento, atualizar o documento primeiro.
 
