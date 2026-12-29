@@ -28,11 +28,11 @@ A entrada de uma **Fatura** ou de um **Extrato** no app, por envio manual ou por
 _Evitar_: upload
 
 **Área de espera**:
-Lugar onde ficam as **Importações** que chegaram por e-mail e ainda não passaram pela **Revisão**.
-_Evitar_: rascunho, fila
+Lugar onde ficam as **Importações** ainda não salvas, enviadas à mão ou recebidas por e-mail, com a **Revisão** em andamento. Fica fora dos totais.
+_Evitar_: rascunho
 
 **Revisão**:
-Etapa em que o Lucas confere uma **Importação** antes de salvá-la.
+Etapa em que o Lucas confere uma **Importação** antes de salvá-la. Pode ser pausada e continuada em outro aparelho.
 
 **Descartar**:
 Tirar da **Área de espera** uma **Fatura** que nunca foi salva.
